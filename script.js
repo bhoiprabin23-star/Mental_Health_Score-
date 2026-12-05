@@ -1,6 +1,6 @@
 "use strict";
 
-const API_BASE_URL = "http://127.0.0.1:2200";
+const API_BASE_URL = "https://mental-health-score-3-tq2g.onrender.com";
 const REQUEST_TIMEOUT_MS = 20000;
 const GAUGE_CIRCUMFERENCE = 2 * Math.PI * 68; // matches r="68" in index.html
 const GAUGE_MAX = 10;
