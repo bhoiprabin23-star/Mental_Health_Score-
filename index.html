@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindMetrics – Mental Health Score Predictor</title>
+  <meta name="description" content="ML-powered mental health score prediction based on student lifestyle and social media usage." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <main class="container">
+    <header class="hero">
+      <span class="badge">AI · Machine Learning</span>
+      <h1>Mind<span>Metrics</span></h1>
+      <p>Estimate a student's mental health score from lifestyle habits and social media usage.</p>
+    </header>
+
+    <div class="layout">
+      <!-- FORM -->
+      <form id="predictForm" class="card form-card" novalidate>
+        <div id="formAlert" class="alert" role="alert" hidden></div>
+
+        <fieldset>
+          <legend><span class="icon">👤</span> Personal Details</legend>
+          <div class="grid">
+            <div class="field" data-field="age">
+              <label for="age">Age</label>
+              <input type="number" id="age" name="age" min="10" max="100" step="1" placeholder="e.g. 20" required />
+              <small class="hint">10 – 100</small>
+              <small class="error"></small>
+            </div>
+
+            <div class="field" data-field="gender">
+              <label for="gender">Gender</label>
+              <select id="gender" name="gender" required>
+                <option value="" disabled selected>Select gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+              <small class="error"></small>
+            </div>
+
+            <div class="field" data-field="country">
+              <label for="country">Country</label>
+              <input type="text" id="country" name="country" list="countryList" placeholder="e.g. India" autocomplete="off" required />
+              <datalist id="countryList">
+                <option value="India"></option>
+                <option value="USA"></option>
+                <option value="Canada"></option>
+                <option value="Australia"></option>
+                <option value="UK"></option>
+                <option value="Germany"></option>
+                <option value="Mexico"></option>
+                <option value="Turkey"></option>
+                <option value="France"></option>
+                <option value="Other"></option>
+              </datalist>
+              <small class="hint">Pick a suggestion or type your own</small>
+              <small class="error"></small>
+            </div>
+
+            <div class="field" data-field="academic_level">
+              <label for="academic_level">Academic Level</label>
+              <select id="academic_level" name="academic_level" required>
+                <option value="" disabled selected>Select level</option>
+                <option value="High School">High School</option>
+                <option value="Undergraduate">Undergraduate</option>
+                <option value="Graduate">Graduate</option>
+              </select>
+              <small class="error"></small>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="icon">📱</span> Social Media Usage</legend>
+          <div class="grid">
+            <div class="field" data-field="most_used_platform">
+              <label for="most_used_platform">Most Used Platform</label>
+              <select id="most_used_platform" name="most_used_platform" required>
+                <option value="" disabled selected>Select platform</option>
+                <option value="Facebook">Facebook</option>
+                <option value="LinkdIn">LinkedIn</option>
+                <option value="Instagram">Instagram</option>
+                <option value="Snapchat">Snapchat</option>
+                <option value="Twitter">Twitter</option>
+                <option value="YouTube">YouTube</option>
+                <option value="TikTok">TikTok</option>
+                <option value="LINE">LINE</option>
+                <option value="KakaoTalk">KakaoTalk</option>
+                <option value="VKontakate">VKontakte</option>
+                <option value="WhatsApp">WhatsApp</option>
+                <option value="WeChat">WeChat</option>
+              </select>
+              <small class="error"></small>
+            </div>
+
+            <div class="field" data-field="purpose_of_use">
+              <label for="purpose_of_use">Purpose of Use</label>
+              <select id="purpose_of_use" name="purpose_of_use" required>
+                <option value="" disabled selected>Select purpose</option>
+                <option value="Networking">Networking</option>
+                <option value="Education">Education</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="News">News</option>
+              </select>
+              <small class="error"></small>
+            </div>
+
+            <div class="field" data-field="avg_daily_usage_hours">
+              <label for="avg_daily_usage_hours">Avg. Daily Usage (hours)</label>
+              <input type="number" id="avg_daily_usage_hours" name="avg_daily_usage_hours" min="0" max="24" step="0.1" placeholder="e.g. 4.5" required />
+              <small class="hint">0 – 24</small>
+              <small class="error"></small>
+            </div>
+
+            <div class="field" data-field="daily_unlocks">
+              <label for="daily_unlocks">Daily Phone Unlocks</label>
+              <input type="number" id="daily_unlocks" name="daily_unlocks" min="0" step="1" placeholder="e.g. 60" required />
+              <small class="hint">Whole number, 0 or more</small>
+              <small class="error"></small>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="icon">🌙</span> Lifestyle &amp; Wellbeing</legend>
+          <div class="grid">
+            <div class="field" data-field="study_hours">
+              <label for="study_hours">Study Hours / day</label>
+              <input type="number" id="study_hours" name="study_hours" min="0" max="24" step="0.1" placeholder="e.g. 3" required />
+              <small class="hint">0 – 24</small>
+              <small class="error"></small>
+            </div>
+
+            <div class="field" data-field="physical_activity_hours">
+              <label for="physical_activity_hours">Physical Activity (hours / day)</label>
+              <input type="number" id="physical_activity_hours" name="physical_activity_hours" min="0" max="24" step="0.1" placeholder="e.g. 1" required />
+              <small class="hint">0 – 24</small>
+              <small class="error"></small>
+            </div>
+
+            <div class="field" data-field="sleep_hours_per_night">
+              <label for="sleep_hours_per_night">Sleep (hours / night)</label>
+              <input type="number" id="sleep_hours_per_night" name="sleep_hours_per_night" min="0" max="24" step="0.1" placeholder="e.g. 7" required />
+              <small class="hint">0 – 24</small>
+              <small class="error"></small>
+            </div>
+
+            <div class="field" data-field="stress_level">
+              <label for="stress_level">Stress Level</label>
+              <select id="stress_level" name="stress_level" required>
+                <option value="" disabled selected>Select stress level</option>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+                <option value="Very High">Very High</option>
+              </select>
+              <small class="error"></small>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <button type="button" id="resetBtn" class="btn btn-ghost">Reset</button>
+          <button type="submit" id="submitBtn" class="btn btn-primary">
+            <span class="btn-label">Predict Score</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </div>
+      </form>
+
+      <!-- RESULT -->
+      <aside class="result-col">
+        <div id="placeholderCard" class="card result-card placeholder">
+          <div class="ph-emoji">🧠</div>
+          <h2>Your result will appear here</h2>
+          <p>Fill in the form and hit <strong>Predict Score</strong> to see the model's estimate.</p>
+        </div>
+
+        <div id="loadingCard" class="card result-card loading" hidden>
+          <div class="loader">
+            <span></span><span></span><span></span>
+          </div>
+          <h2>Analyzing data…</h2>
+          <p>The model is crunching the numbers.</p>
+        </div>
+
+        <div id="resultCard" class="card result-card result" hidden aria-live="polite">
+          <p class="result-label">Predicted Mental Health Score</p>
+          <div class="gauge">
+            <svg viewBox="0 0 160 160">
+              <defs>
+                <linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#6366f1" />
+                  <stop offset="100%" stop-color="#ec4899" />
+                </linearGradient>
+              </defs>
+              <circle class="gauge-track" cx="80" cy="80" r="68" />
+              <circle id="gaugeFill" class="gauge-fill" cx="80" cy="80" r="68" />
+            </svg>
+            <div class="gauge-center">
+              <span id="scoreValue">0.00</span>
+              <span class="gauge-max">out of 10</span>
+            </div>
+          </div>
+          <p class="disclaimer">
+            This is a statistical estimate from a machine learning model, not a medical or clinical diagnosis.
+            If you're concerned about your wellbeing, please talk to a qualified professional.
+          </p>
+          <button type="button" id="againBtn" class="btn btn-ghost">Try another</button>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="footer">
+      <span id="apiStatus" class="status"><i></i> Checking API…</span>
+      <span>Built with FastAPI · Vanilla JS</span>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

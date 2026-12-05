@@ -1,0 +1,6 @@
+fatsapi 
+uvicorn 
+pydantic 
+joblib 
+pandas 
+scikit-learn
